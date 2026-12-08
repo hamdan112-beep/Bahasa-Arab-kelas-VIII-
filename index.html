@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NA'AT WA MAN'UT: Belajar Bahasa Arab Menyenangkan</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Poppins (Latin) & Amiri / Scheherazade New (Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --islamic-green: #14532d;
+      --islamic-green-light: #16a34a;
+      --islamic-gold: #f59e0b;
+      --islamic-gold-soft: #fef3c7;
+      --bg-cream: #f8faf9;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: #1f2937;
+    }
+
+    /* Font Arab RTL dengan jarak baris lega agar harakat tidak bertabrakan */
+    .arabic-text {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      line-height: 2.1;
+      letter-spacing: 0;
+    }
+
+    /* Navbar */
+    .custom-navbar {
+      background: linear-gradient(135deg, #064e3b 0%, #15803d 100%);
+      border-bottom: 3px solid var(--islamic-gold);
+    }
+
+    .brand-badge {
+      background-color: var(--islamic-gold);
+      color: #064e3b;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-pills-custom .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.88rem;
+      border-radius: 8px;
+      margin: 0 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pills-custom .nav-link:hover,
+    .nav-pills-custom .nav-link.active {
+      background-color: var(--islamic-gold);
+      color: #064e3b !important;
+      font-weight: 600;
+    }
+
+    /* Student Status Bar */
+    .student-bar {
+      background-color: #ffffff;
+    }
+
+    /* Buttons & Colors */
+    .btn-gold {
+      background-color: var(--islamic-gold);
+      color: #1f2937;
+      border: none;
+    }
+
+    .btn-gold:hover {
+      background-color: #d97706;
+      color: #ffffff;
+    }
+
+    .text-gold {
+      color: #fbbf24 !important;
+    }
+
+    .bg-gold {
+      background-color: #fbbf24 !important;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      background: linear-gradient(135deg, #064e3b 0%, #166534 65%, #15803d 100%);
+      border-bottom: 5px solid var(--islamic-gold);
+    }
+
+    .card-accent-green {
+      border-top: 4px solid #16a34a !important;
+    }
+
+    .card-accent-gold {
+      border-top: 4px solid #f59e0b !important;
+    }
+
+    /* Section SPA Control */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-in-out;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Kode Warna Na'at dan Man'ut */
+    .manut-word {
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .naat-word {
+      color: #b91c1c;
+      background-color: #fee2e2;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .badge-manut {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .badge-naat {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Sorotan di Qiraah */
+    .highlight-active .q-manut {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .highlight-active .q-naat {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    /* Motivation Card */
+    .motivation-card {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+    }
+
+    /* Drag and Drop Game */
+    .draggable-item {
+      cursor: grab;
+      transition: transform 0.15s;
+    }
+
+    .draggable-item:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+
+    .drop-zone {
+      border-style: dashed !important;
+      border-color: #9ca3af;
+      background-color: #f9fafb;
+      min-height: 72px;
+      transition: all 0.2s;
+    }
+
+    .drop-zone.drag-over {
+      background-color: #ecfdf5;
+      border-color: #16a34a;
+    }
+
+    .drop-zone.matched {
+      background-color: #dcfce7;
+      border-style: solid !important;
+      border-color: #16a34a;
+    }
+
+    .min-h-50 {
+      min-height: 58px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-xl navbar-dark sticky-top shadow-sm custom-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="#" onclick="showSection('beranda')">
+        <span class="brand-badge me-2"><i class="fas fa-mosque"></i></span>
+        <span>NA'AT WA MAN'UT</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-xl-0 nav-pills-custom">
+          <li class="nav-item"><a class="nav-link active" data-target="beranda" onclick="showSection('beranda')"><i class="fas fa-home me-1"></i>Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="tujuan" onclick="showSection('tujuan')"><i class="fas fa-bullseye me-1"></i>Tujuan</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="materi" onclick="showSection('materi')"><i class="fas fa-book-open me-1"></i>Materi</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="qiraah" onclick="showSection('qiraah')"><i class="fas fa-glasses me-1"></i>Qira'ah</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="kitabah" onclick="showSection('kitabah')"><i class="fas fa-pen-nib me-1"></i>Kitabah</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="game" onclick="showSection('game')"><i class="fas fa-gamepad me-1"></i>Permainan</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="evaluasi" onclick="showSection('evaluasi')"><i class="fas fa-clipboard-check me-1"></i>Evaluasi</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="refleksi" onclick="showSection('refleksi')"><i class="fas fa-lightbulb me-1"></i>Refleksi</a></li>
+          <li class="nav-item"><a class="nav-link" data-target="hasil" onclick="showSection('hasil')"><i class="fas fa-chart-line me-1"></i>Hasil</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- STATUS BAR PESERTA DIDIK -->
+  <div class="student-bar py-2 border-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <i class="fas fa-user-graduate text-success"></i>
+        <span class="small fw-semibold">Siswa: <span id="displayStudentName" class="text-success">Belum diisi</span> (<span id="displayStudentClass">VIII</span>)</span>
+        <button class="btn btn-sm btn-outline-success py-0 px-2" data-bs-toggle="modal" data-bs-target="#studentModal">Ubah Identitas</button>
+      </div>
+      <div class="d-flex align-items-center gap-3 small">
+        <span><i class="fas fa-star text-warning"></i> Skor Latihan: <strong id="topScoreBadge">0</strong></span>
+        <a id="linkGDocsMateri" href="#" target="_blank" class="btn btn-sm btn-gold py-0 px-2"><i class="fas fa-file-alt me-1"></i>Bahan Ajar & LKPD (Google Docs)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container my-4">
+
+    <!-- 1. HALAMAN BERANDA -->
+    <section id="sec-beranda" class="page-section active">
+      <div class="hero-card p-4 p-md-5 rounded-4 shadow-sm mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="badge bg-gold text-dark mb-2 px-3 py-2 rounded-pill fw-semibold">
+              <i class="fas fa-star-and-crescent me-1"></i> Bahasa Arab Kelas VIII SMP/MTs
+            </span>
+            <h1 class="display-5 fw-bold text-white mb-3">NA'AT WA MAN'UT:<br><span class="text-gold">Belajar Bahasa Arab Menyenangkan</span></h1>
+            <p class="lead text-light mb-4">
+              Media pembelajaran interaktif untuk menguasai kaidah kata sifat (Na'at) dan kata benda (Man'ut) melalui membaca (Qira'ah), menulis (Kitabah), permainan edukatif, dan evaluasi otomatis.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-gold btn-lg fw-bold px-4 shadow" onclick="startLearning()">
+                <i class="fas fa-play-circle me-2"></i>Mulai Belajar Sekarang
+              </button>
+              <button class="btn btn-outline-light btn-lg px-4" data-bs-toggle="modal" data-bs-target="#guideModal">
+                <i class="fas fa-info-circle me-2"></i>Petunjuk Penggunaan
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-5 text-center">
+            <!-- Ilustrasi SVG Tema Islami & Bahasa Arab -->
+            <div class="illustration-box p-4 rounded-4 bg-white shadow">
+              <svg viewBox="0 0 320 220" class="w-100" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" rx="16" fill="#f0fdf4"/>
+                <circle cx="265" cy="48" r="24" fill="#fbbf24" opacity="0.25"/>
+                <path d="M268 34a15 15 0 1 0 11 25 12 12 0 1 1-11-25z" fill="#d97706"/>
+                <!-- Kubah Masjid -->
+                <path d="M90 120 Q160 35 230 120 Z" fill="#15803d"/>
+                <rect x="85" y="120" width="150" height="65" rx="6" fill="#166534"/>
+                <path d="M140 185 V145 Q160 128 180 145 V185 Z" fill="#fef3c7"/>
+                <!-- Buku Terbuka -->
+                <path d="M60 175 Q110 165 160 178 Q210 165 260 175 L252 198 Q210 188 160 200 Q110 188 68 198 Z" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+                <text x="160" y="102" text-anchor="middle" fill="#ffffff" font-family="Amiri, serif" font-size="24" font-weight="bold">النَّعْتُ وَالْمَنْعُوْتُ</text>
+              </svg>
+              <div class="mt-2 small text-muted fw-semibold">
+                <span class="badge bg-success me-1">Qira'ah</span>
+                <span class="badge bg-primary me-1">Kitabah</span>
+                <span class="badge bg-warning text-dark">Game & Kuis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Identitas & Kartu Ringkasan -->
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm card-accent-green">
+            <div class="card-body">
+              <h5 class="fw-bold text-success"><i class="fas fa-book me-2"></i>Identitas Pembelajaran</h5>
+              <ul class="list-unstyled mb-0 small">
+                <li class="mb-1"><strong>Mata Pelajaran:</strong> Bahasa Arab</li>
+                <li class="mb-1"><strong>Jenjang / Kelas:</strong> SMP/MTs / Kelas VIII</li>
+                <li class="mb-1"><strong>Materi Pokok:</strong> Tarkib Na'at wa Man'ut</li>
+                <li><strong>Pendekatan:</strong> Learning by Doing & Gamifikasi</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm card-accent-gold">
+            <div class="card-body">
+              <h5 class="fw-bold text-warning-emphasis"><i class="fas fa-compass me-2"></i>Alur Belajar Mandiri</h5>
+              <p class="small text-muted mb-0">
+                1. Isi identitas siswa.<br>
+                2. Pahami konsep warna di menu <strong>Materi</strong>.<br>
+                3. Latih keterampilan di <strong>Qira'ah</strong> & <strong>Kitabah</strong>.<br>
+                4. Uji ketangkasan di <strong>Permainan</strong> & <strong>Evaluasi</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm card-accent-green">
+            <div class="card-body">
+              <h5 class="fw-bold text-success"><i class="fas fa-cloud-upload-alt me-2"></i>Terhubung Google</h5>
+              <p class="small text-muted mb-2">
+                Nilai evaluasi dan refleksi otomatis tersimpan ke rekap guru di Google Spreadsheet.
+              </p>
+              <button class="btn btn-sm btn-outline-success" onclick="showSection('hasil')">Cek Rekap Nilai Saya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU TUJUAN PEMBELAJARAN -->
+    <section id="sec-tujuan" class="page-section">
+      <div class="section-header mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-bullseye me-2"></i>Tujuan Pembelajaran</h2>
+        <p class="text-muted">Panduan kompetensi yang akan dicapai setelah mempelajari materi Na'at dan Man'ut.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-success text-white fw-bold">
+              <i class="fas fa-award me-2"></i>Capaian Pembelajaran (CP)
+            </div>
+            <div class="card-body">
+              <p class="mb-0">
+                Peserta didik mampu memahami dan menerapkan kaidah gramatikal Bahasa Arab dasar (<strong>Na'at dan Man'ut</strong>) secara tepat ke dalam keterampilan membaca (<em>Qira'ah</em>), menulis (<em>Kitabah</em>), serta menyusun kalimat maupun teks deskriptif sederhana bertema lingkungan sekolah, rumah, kelas, dan keluarga.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-warning text-dark fw-bold">
+              <i class="fas fa-list-check me-2"></i>Tujuan Pembelajaran
+            </div>
+            <div class="card-body">
+              <ol class="mb-0 ps-3">
+                <li class="mb-2">Menjelaskan pengertian Na'at dan Man'ut dengan benar.</li>
+                <li class="mb-2">Mengidentifikasi 4 syarat kesesuaian antara Na'at dan Man'ut.</li>
+                <li class="mb-2">Menemukan susunan Na'at dan Man'ut dalam teks bacaan (Qira'ah).</li>
+                <li>Menyusun kalimat dan paragraf deskriptif sederhana menggunakan Na'at dan Man'ut.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-light fw-bold text-success">
+              <i class="fas fa-check-double me-2"></i>Indikator Keberhasilan
+            </div>
+            <div class="card-body">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Dapat membedakan mana kata benda (Man'ut) dan kata sifat (Na'at).</li>
+                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Mampu mencocokkan bentuk <em>mudzakkar-muannats</em> dan <em>ma'rifah-nakirah</em>.</li>
+                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Mencapai skor minimal <strong>75%</strong> pada evaluasi akhir.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-5">
+          <div class="card border-0 shadow-sm h-100 motivation-card text-white">
+            <div class="card-body d-flex flex-column justify-content-center text-center p-4">
+              <div class="arabic-text fs-3 mb-2 text-gold">مَنْ جَدَّ وَجَدَ</div>
+              <p class="fw-semibold mb-2">"Barangsiapa bersungguh-sungguh, pasti ia akan mendapatkan."</p>
+              <p class="small mb-0 opacity-75">Bahasa Arab itu mudah jika dipelajari bertahap. Yuk mulai dari materi dasar!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU MATERI -->
+    <section id="sec-materi" class="page-section">
+      <div class="section-header mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-book-open me-2"></i>Materi: Na'at wa Man'ut</h2>
+        <p class="text-muted">Perhatikan kode warna: <span class="badge-manut">Biru = Man'ut (Kata Benda)</span> dan <span class="badge-naat">Merah/Oranye = Na'at (Kata Sifat)</span></p>
+      </div>
+
+      <!-- Tahap 1: Pengertian -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 border-start border-4 border-primary">
+            <div class="card-body">
+              <h4 class="fw-bold text-primary">1. Apa itu MAN'UT (اَلْمَنْعُوْتُ)?</h4>
+              <p><strong>Man'ut</strong> adalah <strong>kata benda (isim) yang disifati</strong>. Dalam bahasa Indonesia, posisinya terletak di depan kata sifat.</p>
+              <div class="p-3 bg-light rounded">
+                Contoh: Pada frasa <em>"Rumah yang besar"</em>, kata <strong>"Rumah"</strong> adalah Man'ut.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100 border-start border-4 border-danger">
+            <div class="card-body">
+              <h4 class="fw-bold text-danger">2. Apa itu NA'AT (اَلنَّعْتُ)?</h4>
+              <p><strong>Na'at</strong> adalah <strong>kata sifat</strong> yang mengikuti Man'ut untuk menjelaskan keadaan atau sifat benda tersebut.</p>
+              <div class="p-3 bg-light rounded">
+                Contoh: Pada frasa <em>"Rumah yang besar"</em>, kata <strong>"yang besar"</strong> adalah Na'at.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tahap 2: 4 Contoh Wajib dengan Kode Warna -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-success text-white fw-bold">
+          <i class="fas fa-palette me-2"></i>Contoh Dasar Na'at dan Man'ut
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="example-box p-3 rounded-3 border text-center">
+                <div class="arabic-text fs-2 mb-2" dir="rtl">
+                  <span class="manut-word">الْبَيْتُ</span> <span class="naat-word">الْكَبِيْرُ</span>
+                </div>
+                <p class="fw-bold mb-1">Rumah yang besar</p>
+                <span class="badge bg-light text-dark border">Mudzakkar (Laki-laki) • Tunggal • Alif Lam</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="example-box p-3 rounded-3 border text-center">
+                <div class="arabic-text fs-2 mb-2" dir="rtl">
+                  <span class="manut-word">الْمَدْرَسَةُ</span> <span class="naat-word">الْجَمِيْلَةُ</span>
+                </div>
+                <p class="fw-bold mb-1">Sekolah yang indah</p>
+                <span class="badge bg-light text-dark border">Muannats (Ta Marbuthah ة) • Tunggal • Alif Lam</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="example-box p-3 rounded-3 border text-center">
+                <div class="arabic-text fs-2 mb-2" dir="rtl">
+                  <span class="manut-word">الطَّالِبُ</span> <span class="naat-word">الْمُجْتَهِدُ</span>
+                </div>
+                <p class="fw-bold mb-1">Siswa yang rajin</p>
+                <span class="badge bg-light text-dark border">Mudzakkar • Tunggal • Alif Lam</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="example-box p-3 rounded-3 border text-center">
+                <div class="arabic-text fs-2 mb-2" dir="rtl">
+                  <span class="manut-word">الْبِنْتُ</span> <span class="naat-word">الذَّكِيَّةُ</span>
+                </div>
+                <p class="fw-bold mb-1">Anak perempuan yang cerdas</p>
+                <span class="badge bg-light text-dark border">Muannats • Tunggal • Alif Lam</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tahap 3: 4 Syarat Kesesuaian -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-warning text-dark fw-bold">
+          <i class="fas fa-balance-scale me-2"></i>4 Kaidah Kesesuaian (Na'at Harus Selalu Mengikuti Man'ut)
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Aspek Kesesuaian</th>
+                  <th>Penjelasan Sederhana</th>
+                  <th>Contoh Benar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Jenis Kelamin</strong><br><small class="text-muted">(Mudzakkar / Muannats)</small></td>
+                  <td>Jika Man'ut laki-laki, Na'at tanpa ة. Jika Man'ut perempuan (ada ة), Na'at wajib pakai ة.</td>
+                  <td class="arabic-text fs-4" dir="rtl"><span class="manut-word">فَصْلٌ</span> <span class="naat-word">نَظِيْفٌ</span> | <span class="manut-word">غُرْفَةٌ</span> <span class="naat-word">نَظِيْفَةٌ</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Jumlah Bilangan</strong><br><small class="text-muted">(Mufrad / Mutsanna / Jamak)</small></td>
+                  <td>Jika Man'ut 1 (tunggal), Na'at juga 1. Jika 2 (ganda), Na'at juga ganda.</td>
+                  <td class="arabic-text fs-4" dir="rtl"><span class="manut-word">كِتَابٌ</span> <span class="naat-word">جَدِيْدٌ</span> (1 buku baru)</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Kejelasan</strong><br><small class="text-muted">(Ma'rifah ال / Nakirah Tanwin)</small></td>
+                  <td>Jika Man'ut berawalan <strong>ال</strong>, Na'at wajib pakai <strong>ال</strong>. Jika bertanwin, Na'at bertanwin.</td>
+                  <td class="arabic-text fs-4" dir="rtl"><span class="manut-word">الْقَلَمُ</span> <span class="naat-word">الْجَدِيْدُ</span> / <span class="manut-word">قَلَمٌ</span> <span class="naat-word">جَدِيْدٌ</span></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Harakat Akhir (I'rab)</strong><br><small class="text-muted">(Dhammah / Fathah / Kasrah)</small></td>
+                  <td>Harakat huruf terakhir Na'at harus sama persis dengan harakat terakhir Man'ut.</td>
+                  <td class="arabic-text fs-4" dir="rtl">فِي <span class="manut-word">الْبَيْتِ</span> <span class="naat-word">الْكَبِيْرِ</span> (sama-sama kasrah)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tahap 4: Contoh Sehari-hari -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light fw-bold text-success">
+          <i class="fas fa-comments me-2"></i>Contoh Kalimat Sehari-hari
+        </div>
+        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+              <span>1. Saya belajar di kelas yang bersih.</span>
+              <span class="arabic-text fs-4" dir="rtl">أَتَعَلَّمُ فِي <span class="manut-word">الْفَصْلِ</span> <span class="naat-word">النَّظِيْفِ</span></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+              <span>2. Ayahku seorang dokter yang terampil.</span>
+              <span class="arabic-text fs-4" dir="rtl">أَبِي <span class="manut-word">طَبِيْبٌ</span> <span class="naat-word">مَاهِرٌ</span></span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+              <span>3. Ini papan tulis yang lebar.</span>
+              <span class="arabic-text fs-4" dir="rtl">هٰذِهِ <span class="manut-word">سَبُّوْرَةٌ</span> <span class="naat-word">وَاسِعَةٌ</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MENU QIRA'AH -->
+    <section id="sec-qiraah" class="page-section">
+      <div class="section-header mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-glasses me-2"></i>Qira'ah (Keterampilan Membaca)</h2>
+        <p class="text-muted">Bacalah teks berharakat berikut, pahami artinya, lalu temukan pasangan Na'at dan Man'ut di dalamnya.</p>
+      </div>
+
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="fw-bold"><i class="fas fa-book-reader me-2"></i>Teks Bacaan: مَدْرَسَتِي وَبَيْتِي (Sekolahku dan Rumahku)</span>
+          <div>
+            <button class="btn btn-sm btn-light me-1" onclick="toggleHighlightQiraah()"><i class="fas fa-highlighter me-1"></i>Sorot Na'at & Man'ut</button>
+            <button class="btn btn-sm btn-gold" onclick="toggleTranslation()"><i class="fas fa-language me-1"></i>Tampilkan/Sembunyikan Arti</button>
+          </div>
+        </div>
+        <div class="card-body p-4">
+          <div id="qiraahArabicText" class="arabic-text fs-3 lh-lg p-3 bg-light rounded-3 border" dir="rtl">
+            اِسْمِي أَحْمَدُ، أَنَا طَالِبٌ فِي <span class="q-manut">الْمَدْرَسَةِ</span> <span class="q-naat">الْمُتَوَسِّطَةِ</span> الْإِسْلَامِيَّةِ. مَدْرَسَتِي قَرِيْبَةٌ مِنْ <span class="q-manut">الْبَيْتِ</span> <span class="q-naat">الْكَبِيْرِ</span>. فِي الْمَدْرَسَةِ <span class="q-manut">فَصْلٌ</span> <span class="q-naat">نَظِيْفٌ</span> وَ<span class="q-manut">مَكْتَبَةٌ</span> <span class="q-naat">وَاسِعَةٌ</span>. لِي <span class="q-manut">صَدِيْقٌ</span> <span class="q-naat">مُجْتَهِدٌ</span> اِسْمُهُ زَيْدٌ، وَأُخْتِي <span class="q-manut">بِنْتٌ</span> <span class="q-naat">ذَكِيَّةٌ</span> اِسْمُهَا فَاطِمَةُ. نَحْنُ نُحِبُّ <span class="q-manut">الْأُسْرَةَ</span> <span class="q-naat">السَّعِيْدَةَ</span>.
+          </div>
+
+          <div id="qiraahTranslation" class="alert alert-warning mt-3 d-none">
+            <h6 class="fw-bold"><i class="fas fa-language me-1"></i>Terjemahan Bahasa Indonesia:</h6>
+            <p class="mb-0">
+              "Namaku Ahmad, saya seorang siswa di Madrasah Tsanawiyah (sekolah menengah). Sekolahku dekat dari rumah yang besar. Di sekolah ada kelas yang bersih dan perpustakaan yang luas. Saya mempunyai teman yang rajin namanya Zaid, dan saudara perempuanku adalah anak perempuan yang cerdas namanya Fatimah. Kami mencintai keluarga yang bahagia."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latihan Pemahaman & Identifikasi Qira'ah -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light fw-bold text-success">
+          <i class="fas fa-question-circle me-2"></i>Latihan Pemahaman & Identifikasi Teks
+        </div>
+        <div class="card-body">
+          <form id="qiraahQuizForm">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">1. Apa sifat dari "الْمَكْتَبَةُ" (Perpustakaan) dalam teks di atas?</label>
+              <select class="form-select" id="q1_qiraah">
+                <option value="">-- Pilih jawaban --</option>
+                <option value="kabir">الْكَبِيْرُ (Besar)</option>
+                <option value="wasiah">وَاسِعَةٌ (Luas)</option>
+                <option value="nadhif">نَظِيْفٌ (Bersih)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">2. Manakah kata yang berkedudukan sebagai NA'AT pada frasa <span class="arabic-text fs-5">فَصْلٌ نَظِيْفٌ</span>?</label>
+              <select class="form-select" id="q2_qiraah">
+                <option value="">-- Pilih jawaban --</option>
+                <option value="faslun">فَصْلٌ (Kelas)</option>
+                <option value="nadhifun">نَظِيْفٌ (Yang bersih)</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">3. Mengapa kata <span class="arabic-text fs-5">ذَكِيَّةٌ</span> menggunakan Ta Marbuthah (ة) di akhir kata?</label>
+              <select class="form-select" id="q3_qiraah">
+                <option value="">-- Pilih jawaban --</option>
+                <option value="muannats">Karena Man'ut-nya (بِنْتٌ) berjenis Muannats (perempuan)</option>
+                <option value="mudzakkar">Karena Man'ut-nya berjenis Mudzakkar (laki-laki)</option>
+                <option value="jamak">Karena menunjukkan arti banyak</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-success" onclick="checkQiraahQuiz()">
+              <i class="fas fa-check me-1"></i>Periksa Jawaban Qira'ah
+            </button>
+          </form>
+          <div id="qiraahFeedback" class="mt-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MENU KITABAH -->
+    <section id="sec-kitabah" class="page-section">
+      <div class="section-header mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-pen-nib me-2"></i>Kitabah (Keterampilan Menulis)</h2>
+        <p class="text-muted">Berlatih melengkapi kalimat rumpang, menyusun kata acak, dan menulis kalimat deskriptif.</p>
+      </div>
+
+      <!-- Bagian A: Melengkapi Kalimat Rumpang -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-success text-white fw-bold">
+          A. Lengkapi Kalimat Rumpang dengan Na'at yang Tepat
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="p-3 border rounded bg-light">
+                <p class="mb-2">1. Sekolah yang indah: <span class="arabic-text fs-4" dir="rtl">الْمَدْرَسَةُ ............</span></p>
+                <select id="kitabah_gap1" class="form-select arabic-text fs-5">
+                  <option value="">-- Pilih Na'at --</option>
+                  <option value="الْجَمِيْلُ">الْجَمِيْلُ</option>
+                  <option value="الْجَمِيْلَةُ">الْجَمِيْلَةُ</option>
+                  <option value="جَمِيْلَةٌ">جَمِيْلَةٌ</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-3 border rounded bg-light">
+                <p class="mb-2">2. Siswa yang rajin: <span class="arabic-text fs-4" dir="rtl">الطَّالِبُ ............</span></p>
+                <select id="kitabah_gap2" class="form-select arabic-text fs-5">
+                  <option value="">-- Pilih Na'at --</option>
+                  <option value="الْمُجْتَهِدُ">الْمُجْتَهِدُ</option>
+                  <option value="الْمُجْتَهِدَةُ">الْمُجْتَهِدَةُ</option>
+                  <option value="مُجْتَهِدٌ">مُجْتَهِدٌ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-success mt-3" onclick="checkKitabahGaps()">Cek Jawaban Rumpang</button>
+          <div id="kitabahGapFeedback" class="mt-2"></div>
+        </div>
+      </div>
+
+      <!-- Bagian B: Menyusun Kata Acak -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-warning text-dark fw-bold">
+          B. Susun Kata Acak Menjadi Kalimat yang Benar (Klik kata secara berurutan)
+        </div>
+        <div class="card-body">
+          <p class="small text-muted mb-2">Arti target: <strong>"Ini rumah yang besar"</strong></p>
+          <div id="wordBankKitabah" class="d-flex flex-wrap gap-2 mb-3">
+            <button type="button" class="btn btn-outline-dark arabic-text fs-4" onclick="pickScrambleWord(this, 'الْكَبِيْرُ')">الْكَبِيْرُ</button>
+            <button type="button" class="btn btn-outline-dark arabic-text fs-4" onclick="pickScrambleWord(this, 'هٰذَا')">هٰذَا</button>
+            <button type="button" class="btn btn-outline-dark arabic-text fs-4" onclick="pickScrambleWord(this, 'الْبَيْتُ')">الْبَيْتُ</button>
+          </div>
+          <div class="p-3 border rounded bg-light mb-3 min-h-50 arabic-text fs-3 text-end" dir="rtl" id="scrambleOutput"></div>
+          <button class="btn btn-success me-2" onclick="checkScrambleKitabah()">Periksa Susunan</button>
+          <button class="btn btn-secondary" onclick="resetScrambleKitabah()">Reset</button>
+          <div id="scrambleFeedback" class="mt-2"></div>
+        </div>
+      </div>
+
+      <!-- Bagian C: Menulis Kalimat / Teks Deskriptif Sederhana -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light fw-bold text-success">
+          C. Praktik Menulis Kalimat Deskriptif Sederhana
+        </div>
+        <div class="card-body">
+          <div class="alert alert-info small">
+            <strong>Contoh Teks Deskriptif Sederhana:</strong><br>
+            <span class="arabic-text fs-4 d-block text-end mt-1" dir="rtl">هٰذَا فَصْلِي. هُوَ فَصْلٌ نَظِيْفٌ وَجَمِيْلٌ. فِي الْفَصْلِ سَبُّوْرَةٌ كَبِيْرَةٌ.</span>
+            <em>(Ini kelasku. Ia adalah kelas yang bersih dan indah. Di dalam kelas ada papan tulis yang besar.)</em>
+          </div>
+          <label class="form-label fw-semibold">Tuliskan 1–2 kalimat Bahasa Arab yang mengandung susunan Na'at dan Man'ut tentang sekolah atau keluargamu:</label>
+          <textarea id="kitabahFreeWriting" class="form-control arabic-text fs-4 mb-2" rows="3" dir="rtl" placeholder="اُكْتُبْ هُنَا... (Contoh: أُحِبُّ الْمَدْرَسَةَ الْجَمِيْلَةَ)"></textarea>
+          <div class="mb-2 d-flex flex-wrap gap-1">
+            <span class="small text-muted me-2">Bantuan sisip kata:</span>
+            <button type="button" class="btn btn-sm btn-outline-secondary arabic-text" onclick="insertArabicWord('هٰذَا ')">هٰذَا</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary arabic-text" onclick="insertArabicWord('هٰذِهِ ')">هٰذِهِ</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary arabic-text" onclick="insertArabicWord('الْبَيْتُ الْكَبِيْرُ ')">الْبَيْتُ الْكَبِيْرُ</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary arabic-text" onclick="insertArabicWord('الْمَدْرَسَةُ الْجَمِيْلَةُ ')">الْمَدْرَسَةُ الْجَمِيْلَةُ</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary arabic-text" onclick="insertArabicWord('الطَّالِبُ الْمُجْتَهِدُ ')">الطَّالِبُ الْمُجْتَهِدُ</button>
+          </div>
+          <button class="btn btn-success" onclick="evaluateFreeWriting()"><i class="fas fa-magic me-1"></i>Evaluasi Tulisan Saya</button>
+          <div id="freeWritingFeedback" class="mt-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MENU PERMAINAN EDUKATIF -->
+    <section id="sec-game" class="page-section">
+      <div class="section-header mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h2 class="fw-bold text-success"><i class="fas fa-gamepad me-2"></i>Zona Permainan Edukatif</h2>
+          <p class="text-muted mb-0">Kumpulkan poin sebanyak-banyaknya sambil melatih ketepatan Na'at & Man'ut!</p>
+        </div>
+        <div class="badge bg-warning text-dark fs-5 px-3 py-2 shadow-sm">
+          <i class="fas fa-trophy me-1"></i> Skor Game: <span id="gameTotalScore">0</span>
+        </div>
+      </div>
+
+      <!-- Tab Pilihan Game -->
+      <ul class="nav nav-tabs mb-4" id="gameTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active fw-semibold" data-bs-toggle="tab" data-bs-target="#g-dragdrop" type="button">1. Drag & Drop Pasangan</button></li>
+        <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#g-picture" type="button">2. Tebak Sifat Gambar</button></li>
+        <li class="nav-item"><button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#g-speedquiz" type="button">3. Kuis Cepat Kilat</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Game 1: Drag & Drop -->
+        <div class="tab-pane fade show active" id="g-dragdrop">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="fw-bold mb-3">Tarik (Drag) Kartu Na'at ke Kotak Man'ut yang Sesuai!</h5>
+              <div class="row g-3 mb-4" id="dragSourceContainer">
+                <div class="col-6 col-md-3">
+                  <div class="draggable-item p-3 bg-warning-subtle border border-warning rounded text-center arabic-text fs-3 fw-bold" draggable="true" data-pair="bayt" id="drag1">الْكَبِيْرُ</div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="draggable-item p-3 bg-warning-subtle border border-warning rounded text-center arabic-text fs-3 fw-bold" draggable="true" data-pair="madrasah" id="drag2">الْجَمِيْلَةُ</div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="draggable-item p-3 bg-warning-subtle border border-warning rounded text-center arabic-text fs-3 fw-bold" draggable="true" data-pair="thalib" id="drag3">الْمُجْتَهِدُ</div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="draggable-item p-3 bg-warning-subtle border border-warning rounded text-center arabic-text fs-3 fw-bold" draggable="true" data-pair="bint" id="drag4">الذَّكِيَّةُ</div>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="drop-zone p-3 border-2 border-dashed rounded d-flex justify-content-between align-items-center" data-accept="bayt">
+                    <span class="arabic-text fs-3 fw-bold text-primary">الْبَيْتُ</span>
+                    <span class="drop-placeholder text-muted small">Lepaskan Na'at di sini (Rumah besar)</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="drop-zone p-3 border-2 border-dashed rounded d-flex justify-content-between align-items-center" data-accept="madrasah">
+                    <span class="arabic-text fs-3 fw-bold text-primary">الْمَدْرَسَةُ</span>
+                    <span class="drop-placeholder text-muted small">Lepaskan Na'at di sini (Sekolah indah)</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="drop-zone p-3 border-2 border-dashed rounded d-flex justify-content-between align-items-center" data-accept="thalib">
+                    <span class="arabic-text fs-3 fw-bold text-primary">الطَّالِبُ</span>
+                    <span class="drop-placeholder text-muted small">Lepaskan Na'at di sini (Siswa rajin)</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="drop-zone p-3 border-2 border-dashed rounded d-flex justify-content-between align-items-center" data-accept="bint">
+                    <span class="arabic-text fs-3 fw-bold text-primary">الْبِنْتُ</span>
+                    <span class="drop-placeholder text-muted small">Lepaskan Na'at di sini (Anak cerdas)</span>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-outline-secondary btn-sm mt-3" onclick="resetDragGame()">Ulangi Drag & Drop</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 2: Tebak Sifat Gambar -->
+        <div class="tab-pane fade" id="g-picture">
+          <div class="card border-0 shadow-sm text-center p-4">
+            <h5 class="fw-bold mb-3">Tebak Frasa Na'at & Man'ut Sesuai Ilustrasi!</h5>
+            <div id="picGameBox" class="mx-auto mb-3 p-4 rounded-4 bg-light border" style="max-width: 420px;">
+              <div id="picEmoji" style="font-size: 4.5rem;">🏫✨</div>
+              <p id="picClue" class="fw-semibold mt-2 mb-0">Sekolah yang indah dan megah</p>
+            </div>
+            <div id="picOptions" class="d-flex justify-content-center flex-wrap gap-2"></div>
+            <div id="picFeedback" class="mt-3 fw-bold"></div>
+          </div>
+        </div>
+
+        <!-- Game 3: Kuis Cepat Kilat -->
+        <div class="tab-pane fade" id="g-speedquiz">
+          <div class="card border-0 shadow-sm p-4 text-center">
+            <h5 class="fw-bold mb-2">Tantangan Kilat: Pilih Pasangan yang Benar!</h5>
+            <p id="speedQuestion" class="fs-5 mb-3"></p>
+            <div id="speedOptions" class="d-flex justify-content-center flex-wrap gap-2 mb-3"></div>
+            <div id="speedFeedback" class="fw-bold"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MENU EVALUASI -->
+    <section id="sec-evaluasi" class="page-section">
+      <div class="section-header mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-clipboard-check me-2"></i>Evaluasi Akhir Pembelajaran</h2>
+        <p class="text-muted">Terdiri dari 15 Pilihan Ganda, 5 Isian Singkat, dan 2 Tugas Menyusun Kalimat/Teks Deskriptif.</p>
+      </div>
+
+      <div id="evalContainer">
+        <!-- 15 Soal Pilihan Ganda dirender otomatis oleh JS -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-success text-white fw-bold">Bagian I: 15 Soal Pilihan Ganda</div>
+          <div class="card-body" id="mcqList"></div>
+        </div>
+
+        <!-- 5 Soal Isian Singkat -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-warning text-dark fw-bold">Bagian II: 5 Soal Isian Singkat (Lengkapi Na'at yang Tepat)</div>
+          <div class="card-body" id="shortAnswerList"></div>
+        </div>
+
+        <!-- 2 Tugas Menyusun Kalimat / Teks -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-primary text-white fw-bold">Bagian III: 2 Tugas Menyusun Kalimat & Teks Deskriptif</div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">1. Susunlah kata-kata berikut menjadi kalimat yang benar: <span class="arabic-text fs-4">(الْمُجْتَهِدُ - الطَّالِبُ - يَقْرَأُ - الْكِتَابَ - الْجَدِيْدَ)</span></label>
+              <input type="text" id="essayTask1" class="form-control arabic-text fs-4" dir="rtl" placeholder="Tuliskan susunan kalimat Arabnya..." />
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-semibold">2. Buatlah 1 paragraf deskriptif singkat (minimal 2 kalimat) tentang "Rumahku" atau "Sekolahku" yang memuat minimal 2 susunan Na'at dan Man'ut:</label>
+              <textarea id="essayTask2" class="form-control arabic-text fs-4" rows="3" dir="rtl" placeholder="Tuliskan teks deskriptif singkat..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-4">
+          <button type="button" class="btn btn-success btn-lg px-5 fw-bold shadow" onclick="submitEvaluation()">
+            <i class="fas fa-paper-plane me-2"></i>Kirim & Lihat Hasil Evaluasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Hasil Evaluasi & Pembahasan -->
+      <div id="evalResultBox" class="d-none">
+        <div class="card border-0 shadow mb-4">
+          <div class="card-header bg-success text-white fw-bold fs-5">
+            <i class="fas fa-award me-2"></i>Laporan Hasil Evaluasi
+          </div>
+          <div class="card-body text-center p-4">
+            <h3 class="fw-bold mb-1">Skor Akhir Anda: <span id="finalEvalScore" class="text-success display-5 fw-bold">0</span> / 100</h3>
+            <div id="evalCategoryBadge" class="my-2"></div>
+            <p id="evalRecommendation" class="alert alert-light border mt-3"></p>
+            <div id="syncStatusAlert" class="small text-muted mt-2"></div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-light fw-bold">Pembahasan Jawaban Evaluasi</div>
+          <div class="card-body" id="evalExplanationList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MENU REFLEKSI -->
+    <section id="sec-refleksi" class="page-section">
+      <div class="section-header mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-lightbulb me-2"></i>Refleksi Pembelajaran</h2>
+        <p class="text-muted">Ungkapkan pemahaman dan pengalaman belajarmu hari ini.</p>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <label class="form-label fw-bold text-success">1. Apa yang sudah saya pahami dari materi Na'at dan Man'ut?</label>
+            <textarea id="ref1" class="form-control" rows="2" placeholder="Contoh: Saya sudah paham bahwa Na'at adalah kata sifat yang mengikuti Man'ut..."></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold text-warning-emphasis">2. Bagian mana yang masih terasa sulit bagi saya?</label>
+            <textarea id="ref2" class="form-control" rows="2" placeholder="Contoh: Saya masih perlu latihan membedakan bentuk mudzakkar dan muannats..."></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold text-primary">3. Bagaimana rencana saya menggunakan Na'at dan Man'ut dalam kalimat Bahasa Arab sehari-hari?</label>
+            <textarea id="ref3" class="form-control" rows="2" placeholder="Contoh: Saya akan mencoba mendeskripsikan benda-benda di dalam kelas menggunakan Bahasa Arab..."></textarea>
+          </div>
+          <button class="btn btn-success fw-bold" onclick="saveReflection()">
+            <i class="fas fa-save me-1"></i>Simpan Refleksi & Kirim ke Guru
+          </button>
+          <div id="reflectionStatus" class="mt-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MENU HASIL BELAJAR -->
+    <section id="sec-hasil" class="page-section">
+      <div class="section-header mb-4">
+        <h2 class="fw-bold text-success"><i class="fas fa-chart-line me-2"></i>Rekap Hasil Belajar Peserta Didik</h2>
+        <p class="text-muted">Pantau perkembangan nilai latihan, evaluasi, dan sinkronisasi Google Spreadsheet.</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm text-center p-3">
+            <span class="text-muted small">Nama Peserta Didik</span>
+            <h4 id="resStudentName" class="fw-bold text-success mt-1">-</h4>
+            <span id="resStudentClass" class="badge bg-light text-dark border">Kelas VIII</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm text-center p-3">
+            <span class="text-muted small">Skor Latihan & Game</span>
+            <h4 id="resPracticeScore" class="fw-bold text-warning-emphasis mt-1">0 Poin</h4>
+            <span class="small text-muted">Akumulasi Qira'ah, Kitabah & Game</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm text-center p-3">
+            <span class="text-muted small">Persentase Keberhasilan Evaluasi</span>
+            <h4 id="resEvalPercent" class="fw-bold text-primary mt-1">0%</h4>
+            <span id="resEvalPredikat" class="small text-muted">Belum mengerjakan evaluasi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span><i class="fas fa-history me-2"></i>Riwayat Pengerjaan</span>
+          <div>
+            <button class="btn btn-sm btn-outline-success me-1" onclick="exportResultCSV()"><i class="fas fa-file-csv me-1"></i>Unduh CSV</button>
+            <button class="btn btn-sm btn-success" onclick="syncToGoogleSheets()"><i class="fas fa-cloud-upload-alt me-1"></i>Kirim Ulang ke Google Spreadsheet</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>Waktu</th>
+                  <th>Aktivitas</th>
+                  <th>Skor / Hasil</th>
+                  <th>Status Cloud</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr><td colspan="4" class="text-center text-muted">Belum ada riwayat pengerjaan.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container text-center small">
+      <p class="mb-1 fw-semibold text-gold">NA'AT WA MAN'UT: BELAJAR BAHASA ARAB MENYENANGKAN</p>
+      <p class="mb-0 text-secondary">Media Pembelajaran Interaktif Bahasa Arab Kelas VIII SMP/MTs</p>
+    </div>
+  </footer>
+
+  <!-- MODAL IDENTITAS SISWA -->
+  <div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title fw-bold"><i class="fas fa-id-card me-2"></i>Identitas Peserta Didik</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nama Lengkap Siswa</label>
+            <input type="text" id="inputStudentName" class="form-control" placeholder="Masukkan nama lengkap..." />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Kelas</label>
+            <select id="inputStudentClass" class="form-select">
+              <option value="VIII-A">VIII-A</option>
+              <option value="VIII-B">VIII-B</option>
+              <option value="VIII-C">VIII-C</option>
+              <option value="VIII-D">VIII-D</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label fw-semibold">Nomor Absen</label>
+            <input type="number" id="inputStudentAbsen" class="form-control" placeholder="Contoh: 12" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success w-100 fw-bold" onclick="saveStudentProfile()">Simpan & Mulai Belajar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PETUNJUK PENGGUNAAN -->
+  <div class="modal fade" id="guideModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title fw-bold"><i class="fas fa-book me-2"></i>Petunjuk Penggunaan Media</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body small">
+          <ol class="ps-3 mb-0">
+            <li class="mb-2">Klik tombol <strong>Mulai Belajar</strong> dan isi nama serta kelas Anda agar nilai tercatat otomatis.</li>
+            <li class="mb-2">Pelajari konsep <strong>Na'at</strong> (warna merah) dan <strong>Man'ut</strong> (warna biru) secara berurutan.</li>
+            <li class="mb-2">Gunakan menu <strong>Qira'ah</strong> dan <strong>Kitabah</strong> untuk melatih kemampuan membaca dan menulis Arab.</li>
+            <li class="mb-2">Bermainlah di menu <strong>Permainan</strong> untuk mengumpulkan skor tambahan.</li>
+            <li>Selesaikan <strong>Evaluasi</strong> dan <strong>Refleksi</strong>; nilai Anda otomatis terkirim ke Google Spreadsheet guru.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- SCRIPT APLIKASI -->
+  <script>
+    /**
+     * ============================================================================
+     * KONFIGURASI INTEGRASI GOOGLE (WAJIB DIISI GURU)
+     * ============================================================================
+     */
+    const GOOGLE_CONFIG = {
+      // Tempelkan URL Web App dari Google Apps Script Anda di sini:
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
+      // Tempelkan link Google Docs berisi Bahan Ajar & LKPD di sini:
+      GOOGLE_DOCS_URL: "https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit?usp=sharing"
+    };
+
+    /**
+     * ============================================================================
+     * STATE APLIKASI & PENYIMPANAN LOKAL
+     * ============================================================================
+     */
+    let appState = {
+      student: { name: "", kelas: "VIII-A", absen: "" },
+      practiceScore: 0,
+      evalScore: null,
+      history: []
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadLocalState();
+      document.getElementById("linkGDocsMateri").href = GOOGLE_CONFIG.GOOGLE_DOCS_URL;
+      renderEvaluationQuestions();
+      initDragAndDrop();
+      loadPictureGame();
+      loadSpeedQuiz();
+      updateUIState();
+    });
+
+    function loadLocalState() {
+      const saved = localStorage.getItem("naat_manut_app_v1");
+      if (saved) {
+        appState = JSON.parse(saved);
+      }
+    }
+
+    function saveLocalState() {
+      localStorage.setItem("naat_manut_app_v1", JSON.stringify(appState));
+      updateUIState();
+    }
+
+    function updateUIState() {
+      const name = appState.student.name || "Belum diisi";
+      document.getElementById("displayStudentName").textContent = name;
+      document.getElementById("displayStudentClass").textContent = appState.student.kelas;
+      document.getElementById("topScoreBadge").textContent = appState.practiceScore;
+
+      document.getElementById("resStudentName").textContent = name;
+      document.getElementById("resStudentClass").textContent = `Kelas ${appState.student.kelas} (Absen: ${appState.student.absen || "-"})`;
+      document.getElementById("resPracticeScore").textContent = `${appState.practiceScore} Poin`;
+
+      if (appState.evalScore !== null) {
+        document.getElementById("resEvalPercent").textContent = `${appState.evalScore}%`;
+        document.getElementById("resEvalPredikat").textContent = getGradeCategory(appState.evalScore).label;
+      }
+
+      renderHistoryTable();
+    }
+
+    // Efek Suara Sederhana (Web Audio API)
+    function playTone(isSuccess) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = isSuccess ? "sine" : "sawtooth";
+        osc.frequency.setValueAtTime(isSuccess ? 587.33 : 200, ctx.currentTime);
+        if (isSuccess) osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGASI & IDENTITAS SISWA
+     * ============================================================================
+     */
+    function showSection(sectionId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(`sec-${sectionId}`).classList.add("active");
+
+      document.querySelectorAll(".nav-pills-custom .nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.target === sectionId);
+      });
+
+      const navCollapse = document.getElementById("mainNav");
+      if (navCollapse.classList.contains("show")) {
+        bootstrap.Collapse.getInstance(navCollapse).hide();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startLearning() {
+      if (!appState.student.name) {
+        new bootstrap.Modal(document.getElementById("studentModal")).show();
+      } else {
+        showSection("tujuan");
+      }
+    }
+
+    function saveStudentProfile() {
+      const name = document.getElementById("inputStudentName").value.trim();
+      const kelas = document.getElementById("inputStudentClass").value;
+      const absen = document.getElementById("inputStudentAbsen").value.trim();
+
+      if (!name) {
+        alert("Silakan isi nama lengkap terlebih dahulu!");
+        return;
+      }
+      appState.student = { name, kelas, absen };
+      saveLocalState();
+      bootstrap.Modal.getInstance(document.getElementById("studentModal")).hide();
+      showSection("tujuan");
+    }
+
+    function addHistory(activity, scoreText, synced = false) {
+      appState.history.unshift({
+        time: new Date().toLocaleString("id-ID"),
+        activity,
+        scoreText,
+        synced
+      });
+      saveLocalState();
+    }
+
+    /**
+     * ============================================================================
+     * MENU QIRA'AH
+     * ============================================================================
+     */
+    function toggleHighlightQiraah() {
+      document.getElementById("qiraahArabicText").classList.toggle("highlight-active");
+    }
+
+    function toggleTranslation() {
+      document.getElementById("qiraahTranslation").classList.toggle("d-none");
+    }
+
+    function checkQiraahQuiz() {
+      const a1 = document.getElementById("q1_qiraah").value;
+      const a2 = document.getElementById("q2_qiraah").value;
+      const a3 = document.getElementById("q3_qiraah").value;
+
+      let correct = 0;
+      if (a1 === "wasiah") correct++;
+      if (a2 === "nadhifun") correct++;
+      if (a3 === "muannats") correct++;
+
+      const points = correct * 10;
+      appState.practiceScore += points;
+      playTone(correct === 3);
+      addHistory("Latihan Qira'ah", `${correct}/3 Benar (+${points} Poin)`);
+
+      document.getElementById("qiraahFeedback").innerHTML = `
+        <div class="alert ${correct === 3 ? 'alert-success' : 'alert-warning'}">
+          <strong>Hasil Qira'ah:</strong> Anda menjawab benar <strong>${correct} dari 3</strong> soal (+${points} poin).<br>
+          <small>Kunci: 1) وَاسِعَةٌ (luas), 2) نَظِيْفٌ adalah Na'at (kata sifat), 3) Karena Man'ut (بِنْتٌ) adalah perempuan (muannats).</small>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * MENU KITABAH
+     * ============================================================================
+     */
+    function checkKitabahGaps() {
+      const g1 = document.getElementById("kitabah_gap1").value;
+      const g2 = document.getElementById("kitabah_gap2").value;
+      let score = 0;
+      if (g1 === "الْجَمِيْلَةُ") score++;
+      if (g2 === "الْمُجْتَهِدُ") score++;
+
+      playTone(score === 2);
+      appState.practiceScore += score * 10;
+      addHistory("Kitabah: Kalimat Rumpang", `${score}/2 Benar`);
+
+      document.getElementById("kitabahGapFeedback").innerHTML = `
+        <div class="alert ${score === 2 ? 'alert-success' : 'alert-info'} py-2">
+          Skor: ${score}/2. Jawaban tepat: 1) <strong>الْجَمِيْلَةُ</strong> (Muannats & pakai ال), 2) <strong>الْمُجْتَهِدُ</strong> (Mudzakkar & pakai ال).
+        </div>
+      `;
+    }
+
+    let selectedScrambleWords = [];
+    function pickScrambleWord(btn, word) {
+      btn.disabled = true;
+      selectedScrambleWords.push(word);
+      document.getElementById("scrambleOutput").textContent = selectedScrambleWords.join(" ");
+    }
+
+    function resetScrambleKitabah() {
+      selectedScrambleWords = [];
+      document.getElementById("scrambleOutput").textContent = "";
+      document.getElementById("scrambleFeedback").innerHTML = "";
+      document.querySelectorAll("#wordBankKitabah button").forEach(b => b.disabled = false);
+    }
+
+    function checkScrambleKitabah() {
+      const result = selectedScrambleWords.join(" ");
+      const isCorrect = result === "هٰذَا الْبَيْتُ الْكَبِيْرُ";
+      playTone(isCorrect);
+      if (isCorrect) {
+        appState.practiceScore += 15;
+        addHistory("Kitabah: Susun Kata", "Benar (+15 Poin)");
+      }
+      document.getElementById("scrambleFeedback").innerHTML = isCorrect
+        ? `<div class="alert alert-success py-2">Mumtaz! Susunan <strong>هٰذَا الْبَيْتُ الْكَبِيْرُ</strong> sangat tepat (+15 poin).</div>`
+        : `<div class="alert alert-danger py-2">Kurang tepat. Urutan yang benar adalah: <strong>هٰذَا الْبَيْتُ الْكَبِيْرُ</strong>. Silakan klik Reset.</div>`;
+    }
+
+    function insertArabicWord(word) {
+      const area = document.getElementById("kitabahFreeWriting");
+      area.value += word;
+      area.focus();
+    }
+
+    function evaluateFreeWriting() {
+      const text = document.getElementById("kitabahFreeWriting").value.trim();
+      if (text.length < 6) {
+        alert("Tuliskan kalimat Bahasa Arab terlebih dahulu!");
+        return;
+      }
+      const hasArabic = /[\u0600-\u06FF]/.test(text);
+      const wordsCount = text.split(/\s+/).length;
+      const feedback = document.getElementById("freeWritingFeedback");
+
+      if (hasArabic && wordsCount >= 2) {
+        playTone(true);
+        appState.practiceScore += 20;
+        addHistory("Kitabah: Menulis Deskriptif", `Selesai (${wordsCount} kata, +20 Poin)`);
+        feedback.innerHTML = `
+          <div class="alert alert-success">
+            <strong>Bagus sekali!</strong> Tulisanmu terdeteksi menggunakan huruf Arab (${wordsCount} kata) dan mendapat +20 poin latihan.<br>
+            <small>Pastikan kembali: jika kata bendamu berakhiran <strong>ة</strong> atau berawalan <strong>ال</strong>, kata sifatnya juga mengikutinya ya!</small>
+          </div>
+        `;
+      } else {
+        playTone(false);
+        feedback.innerHTML = `<div class="alert alert-warning">Gunakan keyboard Arab atau tombol bantuan kata di atas untuk menyusun minimal 2 kata.</div>`;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * MENU PERMAINAN EDUKATIF
+     * ============================================================================
+     */
+    let gameScore = 0;
+    function updateGameScore(pts) {
+      gameScore += pts;
+      appState.practiceScore += pts;
+      document.getElementById("gameTotalScore").textContent = gameScore;
+      saveLocalState();
+    }
+
+    function initDragAndDrop() {
+      const draggables = document.querySelectorAll(".draggable-item");
+      const dropZones = document.querySelectorAll(".drop-zone");
+
+      draggables.forEach(item => {
+        item.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", item.id);
+        });
+      });
+
+      dropZones.forEach(zone => {
+        zone.addEventListener("dragover", e => {
+          e.preventDefault();
+          zone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", e => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const draggedId = e.dataTransfer.getData("text/plain");
+          const draggedEl = document.getElementById(draggedId);
+          if (!draggedEl || zone.classList.contains("matched")) return;
+
+          if (draggedEl.dataset.pair === zone.dataset.accept) {
+            zone.classList.add("matched");
+            zone.querySelector(".drop-placeholder").innerHTML = `<span class="badge bg-success fs-5 arabic-text">${draggedEl.textContent}</span> ✔`;
+            draggedEl.style.visibility = "hidden";
+            playTone(true);
+            updateGameScore(15);
+          } else {
+            playTone(false);
+            alert("Kurang sesuai! Perhatikan jenis kelamin kata (Mudzakkar/Muannats).");
+          }
+        });
+      });
+    }
+
+    function resetDragGame() {
+      document.querySelectorAll(".draggable-item").forEach(el => el.style.visibility = "visible");
+      document.querySelectorAll(".drop-zone").forEach(z => {
+        z.classList.remove("matched");
+        z.querySelector(".drop-placeholder").textContent = "Lepaskan Na'at di sini";
+      });
+    }
+
+    const picQuestions = [
+      { emoji: "🏫✨", clue: "Sekolah yang indah", answer: "الْمَدْرَسَةُ الْجَمِيْلَةُ", options: ["الْمَدْرَسَةُ الْجَمِيْلَةُ", "الْمَدْرَسَةُ الْجَمِيْلُ", "الْبَيْتُ الْكَبِيْرُ"] },
+      { emoji: "🏠🏛️", clue: "Rumah yang besar", answer: "الْبَيْتُ الْكَبِيْرُ", options: ["الْبَيْتُ الْكَبِيْرَةُ", "الْبَيْتُ الْكَبِيْرُ", "الطَّالِبُ الْمُجْتَهِدُ"] },
+      { emoji: "👦📚", clue: "Siswa laki-laki yang rajin", answer: "الطَّالِبُ الْمُجْتَهِدُ", options: ["الطَّالِبَةُ الْمُجْتَهِدَةُ", "الطَّالِبُ الْمُجْتَهِدُ", "الْبِنْتُ الذَّكِيَّةُ"] },
+      { emoji: "👧💡", clue: "Anak perempuan yang cerdas", answer: "الْبِنْتُ الذَّكِيَّةُ", options: ["الْبِنْتُ الذَّكِيُّ", "الْبِنْتُ الذَّكِيَّةُ", "الْوَلَدُ الذَّكِيُّ"] }
+    ];
+    let picIdx = 0;
+
+    function loadPictureGame() {
+      const q = picQuestions[picIdx % picQuestions.length];
+      document.getElementById("picEmoji").textContent = q.emoji;
+      document.getElementById("picClue").textContent = q.clue;
+      const optBox = document.getElementById("picOptions");
+      optBox.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn btn-outline-success arabic-text fs-4 px-4";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const ok = opt === q.answer;
+          playTone(ok);
+          if (ok) {
+            updateGameScore(10);
+            document.getElementById("picFeedback").innerHTML = `<span class="text-success">Benar! (+10 Poin)</span>`;
+            picIdx++;
+            setTimeout(() => { document.getElementById("picFeedback").innerHTML = ""; loadPictureGame(); }, 900);
+          } else {
+            document.getElementById("picFeedback").innerHTML = `<span class="text-danger">Coba lagi, perhatikan kesesuaian ة dan ال!</span>`;
+          }
+        };
+        optBox.appendChild(btn);
+      });
+    }
+
+    const speedQuestions = [
+      { q: "Pasangan tepat untuk <span class='arabic-text fs-4'>فَصْلٌ ...</span> (Kelas yang bersih)", ans: "نَظِيْفٌ", opts: ["نَظِيْفٌ", "نَظِيْفَةٌ", "النَّظِيْفُ"] },
+      { q: "Pasangan tepat untuk <span class='arabic-text fs-4'>الْغُرْفَةُ ...</span> (Kamar yang sempit)", ans: "الضَّيِّقَةُ", opts: ["ضَيِّقَةٌ", "الضَّيِّقُ", "الضَّيِّقَةُ"] },
+      { q: "Pasangan tepat untuk <span class='arabic-text fs-4'>قَلَمٌ ...</span> (Pena yang baru)", ans: "جَدِيْدٌ", opts: ["الْجَدِيْدُ", "جَدِيْدٌ", "جَدِيْدَةٌ"] }
+    ];
+    let speedIdx = 0;
+
+    function loadSpeedQuiz() {
+      const item = speedQuestions[speedIdx % speedQuestions.length];
+      document.getElementById("speedQuestion").innerHTML = item.q;
+      const box = document.getElementById("speedOptions");
+      box.innerHTML = "";
+      item.opts.forEach(o => {
+        const b = document.createElement("button");
+        b.className = "btn btn-warning fw-bold arabic-text fs-4 px-4";
+        b.textContent = o;
+        b.onclick = () => {
+          const ok = o === item.ans;
+          playTone(ok);
+          if (ok) {
+            updateGameScore(10);
+            document.getElementById("speedFeedback").innerHTML = `<span class="text-success">Tepat sekali! (+10 Poin)</span>`;
+            speedIdx++;
+            setTimeout(() => { document.getElementById("speedFeedback").innerHTML = ""; loadSpeedQuiz(); }, 900);
+          } else {
+            document.getElementById("speedFeedback").innerHTML = `<span class="text-danger">Salah! Ingat, Na'at mengikuti Man'ut.</span>`;
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * MENU EVALUASI (15 PG + 5 ISIAN + 2 TUGAS MENULIS)
+     * ============================================================================
+     */
+    const mcqBank = [
+      { q: "Dalam kaidah Nahwu, kata sifat yang mengikuti kata benda disebut...", opts: ["Man'ut", "Na'at", "Mubtada", "Fi'il"], ans: 1, exp: "Na'at adalah kata sifat, sedangkan Man'ut adalah kata benda yang disifati." },
+      { q: "Pada frasa <span class='arabic-text fs-4'>الْبَيْتُ الْكَبِيْرُ</span>, kata yang berkedudukan sebagai Man'ut adalah...", opts: ["الْكَبِيْرُ", "الْبَيْتُ", "Keduanya Na'at", "Tidak ada"], ans: 1, exp: "الْبَيْتُ (rumah) adalah kata benda yang disifati (Man'ut)." },
+      { q: "Terjemahan yang tepat untuk <span class='arabic-text fs-4'>الْمَدْرَسَةُ الْجَمِيْلَةُ</span> adalah...", opts: ["Rumah yang besar", "Sekolah yang indah", "Kelas yang bersih", "Siswa yang rajin"], ans: 1, exp: "الْمَدْرَسَةُ = sekolah, الْجَمِيْلَةُ = yang indah." },
+      { q: "Manakah susunan Na'at dan Man'ut yang BENAR berikut ini?", opts: ["الطَّالِبُ الْمُجْتَهِدَةُ", "الطَّالِبُ الْمُجْتَهِدُ", "الطَّالِبُ مُجْتَهِدٌ", "طَالِبٌ الْمُجْتَهِدُ"], ans: 1, exp: "Keduanya harus sama-sama mudzakkar dan ma'rifah (memakai ال)." },
+      { q: "Lengkapi frasa berikut: <span class='arabic-text fs-4'>الْبِنْتُ .......</span> (Anak perempuan yang cerdas)", opts: ["الذَّكِيُّ", "ذَكِيَّةٌ", "الذَّكِيَّةُ", "الذَّكِيِّ"], ans: 2, exp: "الْبِنْتُ berjenis muannats dan memakai ال serta berharakat dhammah, sehingga Na'atnya الذَّكِيَّةُ." },
+      { q: "Jika Man'ut berbentuk Nakirah (bertanwin), maka Na'at harus berbentuk...", opts: ["Ma'rifah (pakai ال)", "Nakirah (bertanwin)", "Kasrah", "Muannats"], ans: 1, exp: "Salah satu syarat kesesuaian adalah Ma'rifah-Nakirah." },
+      { q: "Contoh susunan Na'at-Man'ut dalam bentuk Nakirah yang tepat adalah...", opts: ["كِتَابٌ جَدِيْدٌ", "الْكِتَابُ جَدِيْدٌ", "كِتَابٌ الْجَدِيْدُ", "كِتَابٌ جَدِيْدَةٌ"], ans: 0, exp: "كِتَابٌ جَدِيْدٌ sama-sama mudzakkar dan bertanwin (nakirah)." },
+      { q: "Harakat akhir pada kata <span class='arabic-text fs-4'>الْكَبِيْرِ</span> dalam kalimat <span class='arabic-text fs-4'>فِي الْبَيْتِ الْكَبِيْرِ</span> adalah kasrah karena...", opts: ["Mengikuti harakat Man'ut (الْبَيْتِ)", "Selalu kasrah", "Berjenis muannats", "Berarti jamak"], ans: 0, exp: "Na'at wajib mengikuti I'rab (harakat akhir) Man'ut." },
+      { q: "Pasangan yang tepat untuk kata <span class='arabic-text fs-4'>سَبُّوْرَةٌ</span> (papan tulis) adalah...", opts: ["كَبِيْرٌ", "كَبِيْرَةٌ", "الْكَبِيْرَةُ", "الْكَبِيْرُ"], ans: 1, exp: "سَبُّوْرَةٌ adalah muannats (ada ة) dan nakirah (tanwin), maka Na'atnya كَبِيْرَةٌ." },
+      { q: "Arti dari kalimat <span class='arabic-text fs-4'>أَبِي طَبِيْبٌ مَاهِرٌ</span> adalah...", opts: ["Ibuku guru yang rajin", "Ayahku dokter yang terampil", "Kakakku siswa yang cerdas", "Temanku pedagang yang jujur"], ans: 1, exp: "طَبِيْبٌ = dokter, مَاهِرٌ = terampil/pandai." },
+      { q: "Manakah yang BUKAN merupakan 4 syarat kesesuaian Na'at dan Man'ut?", opts: ["Jenis kelamin", "Jumlah bilangan", "Warna benda", "Harakat akhir (I'rab)"], ans: 2, exp: "4 syarat kesesuaian adalah: Jenis kelamin, Jumlah, Ma'rifah-Nakirah, dan I'rab." },
+      { q: "Pilih terjemahan Bahasa Arab untuk 'Kelas yang bersih':", opts: ["الْفَصْلُ النَّظِيْفُ", "الْفَصْلُ النَّظِيْفَةُ", "فَصْلٌ النَّظِيْفُ", "الْفَصْلُ نَظِيْفٌ"], ans: 0, exp: "الْفَصْلُ (mudzakkar, ma'rifah) + النَّظِيْفُ (mudzakkar, ma'rifah)." },
+      { q: "Pada kalimat <span class='arabic-text fs-4'>هٰذِهِ أُسْرَةٌ سَعِيْدَةٌ</span>, kata <span class='arabic-text fs-4'>أُسْرَةٌ</span> berkedudukan sebagai...", opts: ["Na'at", "Man'ut", "Harf Jar", "Fi'il"], ans: 1, exp: "أُسْرَةٌ (keluarga) adalah kata benda yang disifati (Man'ut)." },
+      { q: "Bentuk Muannats dari kata sifat <span class='arabic-text fs-4'>جَدِيْدٌ</span> adalah...", opts: ["الْجَدِيْدُ", "جَدِيْدَةٌ", "جَدِيْدٍ", "جَدِيْدًا"], ans: 1, exp: "Untuk mengubah ke muannats ditambahkan Ta Marbuthah (ة) menjadi جَدِيْدَةٌ." },
+      { q: "Susunan kata acak yang benar dari <span class='arabic-text fs-4'>(الْجَمِيْلَةِ - فِي - أَدْرُسُ - الْمَدْرَسَةِ)</span> adalah...", opts: ["أَدْرُسُ فِي الْمَدْرَسَةِ الْجَمِيْلَةِ", "فِي الْجَمِيْلَةِ الْمَدْرَسَةِ أَدْرُسُ", "الْمَدْرَسَةِ أَدْرُسُ فِي الْجَمِيْلَةِ", "أَدْرُسُ الْجَمِيْلَةِ فِي الْمَدْرَسَةِ"], ans: 0, exp: "Susunan yang benar: Fi'il (أَدْرُسُ) + Jar Majrur/Man'ut (فِي الْمَدْرَسَةِ) + Na'at (الْجَمِيْلَةِ)." }
+    ];
+
+    const shortBank = [
+      { q: "1. Lengkapilah: <span class='arabic-text fs-4'>الْبَيْتُ .......</span> (Rumah yang besar)", ans: "الْكَبِيْرُ" },
+      { q: "2. Lengkapilah: <span class='arabic-text fs-4'>الْمَدْرَسَةُ .......</span> (Sekolah yang indah)", ans: "الْجَمِيْلَةُ" },
+      { q: "3. Lengkapilah: <span class='arabic-text fs-4'>الطَّالِبُ .......</span> (Siswa yang rajin)", ans: "الْمُجْتَهِدُ" },
+      { q: "4. Lengkapilah: <span class='arabic-text fs-4'>الْبِنْتُ .......</span> (Anak perempuan yang cerdas)", ans: "الذَّكِيَّةُ" },
+      { q: "5. Lengkapilah: <span class='arabic-text fs-4'>فَصْلٌ .......</span> (Kelas yang bersih - tanpa ال)", ans: "نَظِيْفٌ" }
+    ];
+
+    function renderEvaluationQuestions() {
+      const mcqDiv = document.getElementById("mcqList");
+      mcqDiv.innerHTML = mcqBank.map((item, idx) => `
+        <div class="mb-4 pb-3 border-bottom">
+          <p class="fw-semibold mb-2">${idx + 1}. ${item.q}</p>
+          <div class="row g-2">
+            ${item.opts.map((opt, oIdx) => `
+              <div class="col-md-6">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="mcq_${idx}" id="mcq_${idx}_${oIdx}" value="${oIdx}">
+                  <label class="form-check-label arabic-text fs-5" for="mcq_${idx}_${oIdx}">${opt}</label>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const shortDiv = document.getElementById("shortAnswerList");
+      shortDiv.innerHTML = shortBank.map((item, idx) => `
+        <div class="mb-3">
+          <label class="form-label fw-semibold">${item.q}</label>
+          <input type="text" id="short_${idx}" class="form-control arabic-text fs-4" dir="rtl" placeholder="Ketik jawaban Arab..." />
+        </div>
+      `).join("");
+    }
+
+    function normalizeArabic(str) {
+      return str.replace(/[\u064B-\u065F\u0670]/g, "").replace(/\s+/g, "").trim();
+    }
+
+    function getGradeCategory(score) {
+      if (score >= 90) return { label: "Sangat Baik (Mumtaz)", badge: "bg-success", rec: "Luar biasa! Kamu sudah menguasai kaidah Na'at dan Man'ut. Lanjutkan memperkaya kosakata deskriptif." };
+      if (score >= 75) return { label: "Baik (Jayyid Jiddan)", badge: "bg-primary", rec: "Bagus! Pemahamanmu sudah melampaui KKM. Tinjau kembali beberapa nomor yang keliru pada pembahasan di bawah." };
+      if (score >= 60) return { label: "Cukup (Jayyid)", badge: "bg-warning text-dark", rec: "Cukup baik, namun perlu mempelajari kembali kesesuaian Mudzakkar-Muannats dan Ma'rifah-Nakirah di Menu Materi." };
+      return { label: "Perlu Bimbingan (Maqbul)", badge: "bg-danger", rec: "Ayo pelajari ulang Menu Materi dari tahap 1, lalu coba kerjakan kembali latihan Qira'ah dan Kitabah." };
+    }
+
+    function submitEvaluation() {
+      if (!appState.student.name) {
+        alert("Mohon isi identitas siswa terlebih dahulu di bagian atas!");
+        new bootstrap.Modal(document.getElementById("studentModal")).show();
+        return;
+      }
+
+      let mcqCorrect = 0;
+      let explanationHTML = "";
+
+      mcqBank.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="mcq_${idx}"]:checked`);
+        const userVal = selected ? parseInt(selected.value) : -1;
+        const isRight = userVal === item.ans;
+        if (isRight) mcqCorrect++;
+
+        explanationHTML += `
+          <div class="p-2 mb-2 rounded border-start border-4 ${isRight ? 'border-success bg-light' : 'border-danger bg-danger-subtle'}">
+            <strong>No. ${idx + 1}:</strong> ${isRight ? 'Benar ✔' : 'Kurang Tepat ✖'} — Kunci: <span class="arabic-text fw-bold">${item.opts[item.ans]}</span><br>
+            <small class="text-muted">${item.exp}</small>
+          </div>
+        `;
+      });
+
+      let shortCorrect = 0;
+      shortBank.forEach((item, idx) => {
+        const val = document.getElementById(`short_${idx}`).value;
+        const isRight = normalizeArabic(val) === normalizeArabic(item.ans);
+        if (isRight) shortCorrect++;
+        explanationHTML += `
+          <div class="p-2 mb-2 rounded border-start border-4 ${isRight ? 'border-success bg-light' : 'border-warning bg-warning-subtle'}">
+            <strong>Isian ${idx + 1}:</strong> Kunci Jawaban: <span class="arabic-text fs-5 fw-bold">${item.ans}</span>
+          </div>
+        `;
+      });
+
+      const t1 = document.getElementById("essayTask1").value.trim();
+      const t2 = document.getElementById("essayTask2").value.trim();
+      let essayPts = 0;
+      if (/[\u0600-\u06FF]/.test(t1) && t1.split(/\s+/).length >= 3) essayPts += 10;
+      if (/[\u0600-\u06FF]/.test(t2) && t2.split(/\s+/).length >= 4) essayPts += 10;
+
+      const totalScore = Math.round(((mcqCorrect / 15) * 60) + ((shortCorrect / 5) * 20) + essayPts);
+      const category = getGradeCategory(totalScore);
+
+      appState.evalScore = totalScore;
+      playTone(totalScore >= 75);
+
+      document.getElementById("evalContainer").classList.add("d-none");
+      document.getElementById("evalResultBox").classList.remove("d-none");
+      document.getElementById("finalEvalScore").textContent = totalScore;
+      document.getElementById("evalCategoryBadge").innerHTML = `<span class="badge ${category.badge} fs-6 px-3 py-2">${category.label}</span>`;
+      document.getElementById("evalRecommendation").innerHTML = `<strong>Rekomendasi Belajar:</strong> ${category.rec}`;
+      document.getElementById("evalExplanationList").innerHTML = explanationHTML;
+
+      const payload = {
+        type: "EVALUASI",
+        nama: appState.student.name,
+        kelas: appState.student.kelas,
+        absen: appState.student.absen,
+        skorLatihan: appState.practiceScore,
+        skorEvaluasi: totalScore,
+        kategori: category.label,
+        jawabanMenulis: `Tugas 1: ${t1} | Tugas 2: ${t2}`
+      };
+
+      sendToGoogleAppsScript(payload, (success) => {
+        addHistory("Evaluasi Akhir", `Skor: ${totalScore}/100 (${category.label})`, success);
+        document.getElementById("syncStatusAlert").innerHTML = success
+          ? `<span class="text-success fw-bold"><i class="fas fa-check-circle"></i> Hasil evaluasi berhasil dikirim ke Google Spreadsheet guru!</span>`
+          : `<span class="text-warning-emphasis"><i class="fas fa-exclamation-triangle"></i> Tersimpan di perangkat lokal (URL Google Apps Script belum dihubungkan).</span>`;
+      });
+    }
+
+    /**
+     * ============================================================================
+     * MENU REFLEKSI & SINKRONISASI GOOGLE SPREADSHEET
+     * ============================================================================
+     */
+    function saveReflection() {
+      const r1 = document.getElementById("ref1").value.trim();
+      const r2 = document.getElementById("ref2").value.trim();
+      const r3 = document.getElementById("ref3").value.trim();
+
+      if (!r1 || !r2 || !r3) {
+        alert("Mohon lengkapi ketiga pertanyaan refleksi terlebih dahulu.");
+        return;
+      }
+
+      const payload = {
+        type: "REFLEKSI",
+        nama: appState.student.name || "Anonim",
+        kelas: appState.student.kelas,
+        absen: appState.student.absen,
+        refleksi1: r1,
+        refleksi2: r2,
+        refleksi3:
